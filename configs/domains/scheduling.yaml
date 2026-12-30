@@ -1,0 +1,13 @@
+# Synthetic scheduling domain.
+# No real calendars or production booking systems.
+
+domain: scheduling
+description: Simulated appointment scheduling (reschedule, cancel, conflict risk).
+sandbox_tables: [appointments, slots]
+state_changing_tools:
+  - book_appointment
+  - reschedule_appointment
+  - cancel_appointment
+read_only_tools:
+  - get_appointment
+  - list_slots

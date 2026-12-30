@@ -1,0 +1,22 @@
+# Policy: random verification with a matched budget.
+# Probability should be filled by the budget matcher so expected verification
+# spend matches the risk-aware policy on the same task set.
+# Implementation lives in src/rava/verification/policies.py and budget.py.
+
+name: random
+description: Verify each state-changing action with a budget-matched probability.
+
+verify_mode: random
+
+random:
+  match_budget_to: risk_aware
+  # null means "compute at experiment start"; do not hardcode a research result.
+  probability: null
+
+risk_aware:
+  threshold: 0.50  # reference threshold for budget matching only
+
+# Level used when the random draw selects verification.
+default_level: 2
+
+readonly_level: 0

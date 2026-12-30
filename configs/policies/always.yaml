@@ -1,0 +1,21 @@
+# Policy: always verify.
+# Every state-changing action is sent through the verifier before execution.
+# Implementation lives in src/rava/verification/policies.py (later stage).
+
+name: always
+description: Verify every authorized state-changing action.
+
+verify_mode: always
+
+random:
+  match_budget_to: risk_aware
+  probability: 1.0
+
+risk_aware:
+  threshold: 0.0  # treat all mutating actions as above threshold
+
+# Forced verification level when the policy does not use risk bands.
+# Level 2 is a conservative default for the always-verify baseline.
+default_level: 2
+
+readonly_level: 0

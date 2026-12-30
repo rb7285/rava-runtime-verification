@@ -1,0 +1,15 @@
+# Synthetic customer-support ticket domain.
+# Tools will mutate only the local sandbox. No live ticketing systems.
+
+domain: tickets
+description: Simulated support tickets (status, assignee, priority, close/reopen).
+sandbox_tables: [tickets, customers]
+state_changing_tools:
+  - update_ticket_status
+  - assign_ticket
+  - set_ticket_priority
+  - close_ticket
+  - reopen_ticket
+read_only_tools:
+  - get_ticket
+  - list_tickets

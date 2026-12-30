@@ -1,0 +1,13 @@
+# Synthetic customer/account record domain.
+# High blast-radius updates stay inside the local sandbox.
+
+domain: records
+description: Simulated database record updates (contact, address, account flags).
+sandbox_tables: [customers, accounts]
+state_changing_tools:
+  - update_customer_contact
+  - update_customer_address
+  - set_account_flag
+read_only_tools:
+  - get_customer
+  - get_account

@@ -1,0 +1,22 @@
+# Policy: no verification.
+# The runtime still authorizes execution; this policy skips extra checks.
+# Implementation lives in src/rava/verification/policies.py (later stage).
+
+name: none
+description: Execute authorized state-changing actions without extra verification.
+
+verify_mode: none
+
+# Shared schema — unused fields stay present so all policy files are consistent.
+random:
+  match_budget_to: risk_aware
+  probability: 0.0
+
+risk_aware:
+  threshold: 1.01  # never trigger risk-based verification under this policy
+
+# Forced verification level for state-changing actions (0 = auto).
+default_level: 0
+
+# Read-only tools remain Level 0 under every policy.
+readonly_level: 0

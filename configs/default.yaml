@@ -1,0 +1,87 @@
+# Default runtime configuration for the RAVA research prototype.
+# Values are placeholders for later stages. Stage 1 does not load this file
+# into a working controller.
+
+project:
+  name: rava
+  title: Risk-Aware Selective Verification Framework
+  stage: scaffold
+
+# Planner proposes actions only. It never authorizes or executes them.
+planner:
+  # "stub" requires no LLM API. Live providers are configured via .env later.
+  backend: stub
+  max_proposed_actions_per_turn: 1
+  allow_direct_execution: false  # architectural invariant; must remain false
+
+# Interpretable risk scoring (engine not implemented in Stage 1).
+risk:
+  # Scores are expected on [0.0, 1.0] once the estimator is implemented.
+  min_score: 0.0
+  max_score: 1.0
+  # Default decision threshold used by the risk-aware policy unless overridden.
+  default_threshold: 0.50
+  # Feature weights will be consumed by src/rava/risk/weights.py later.
+  features:
+    irreversibility: 0.30
+    blast_radius: 0.25
+    identity_change: 0.20
+    pii_sensitivity: 0.15
+    undo_cost: 0.10
+
+# Verification levels 0–3. The router maps risk + policy onto a level.
+verification:
+  default_policy: risk_aware
+  # Level meaning (implementation deferred):
+  #   0 auto-execute after authorization
+  #   1 lightweight consistency checks
+  #   2 stronger evidence / confirmation
+  #   3 high-assurance / simulated human gate
+  levels:
+    0:
+      name: auto
+      description: Authorize without extra verification checks.
+    1:
+      name: lightweight
+      description: Rule-based consistency checks on the proposal.
+    2:
+      name: standard
+      description: Stronger confirmation against sandbox evidence.
+    3:
+      name: high_assurance
+      description: Simulated human / high-assurance gate.
+  # Risk-band to level mapping used by the risk-aware policy.
+  risk_bands:
+    - { max_score: 0.25, level: 0 }
+    - { max_score: 0.50, level: 1 }
+    - { max_score: 0.75, level: 2 }
+    - { max_score: 1.00, level: 3 }
+
+# Policy identifiers must match files in configs/policies/.
+policies:
+  available: [none, always, random, risk_aware]
+  random:
+    # Probability is computed later so expected spend matches risk_aware.
+    match_budget_to: risk_aware
+    probability: null
+  risk_aware:
+    threshold: 0.50
+
+# Exclusive mutation target: local synthetic SQLite sandbox.
+sandbox:
+  db_path: data/sandbox.db
+  seed_on_start: false
+  reset_between_trials: true
+  allow_external_targets: false  # must remain false
+
+# Experiment logging writes under results/ (gitignored generated files).
+experiments:
+  results_dir: results
+  runs_dir: results/runs
+  aggregates_dir: results/aggregates
+  log_jsonl: true
+  log_csv: true
+
+logging:
+  level: INFO
+  file: logs/rava.log

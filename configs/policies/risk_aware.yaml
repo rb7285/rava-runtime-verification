@@ -1,0 +1,27 @@
+# Policy: risk-aware selective verification.
+# The router maps risk scores onto Levels 0–3 using configs/default.yaml bands
+# unless overridden here. Implementation lives in verification/policies.py.
+
+name: risk_aware
+description: Verify state-changing actions according to interpretable risk.
+
+verify_mode: risk_aware
+
+random:
+  match_budget_to: risk_aware
+  probability: null  # not used; random.yaml is the budget-matched baseline
+
+risk_aware:
+  threshold: 0.50  # scores at or above this enter verification (Level >= 1)
+
+# default_level is a fallback if a score cannot be banded.
+default_level: 1
+
+readonly_level: 0
+
+# Optional per-policy overrides of default.yaml risk_bands.
+risk_bands:
+  - { max_score: 0.25, level: 0 }
+  - { max_score: 0.50, level: 1 }
+  - { max_score: 0.75, level: 2 }
+  - { max_score: 1.00, level: 3 }

@@ -1,0 +1,13 @@
+# Synthetic order/cart domain.
+# Mock operations only. No real payments or fulfilment.
+
+domain: orders
+description: Simulated cart and order operations (quantity, cancel, mock refund).
+sandbox_tables: [carts, orders, order_items]
+state_changing_tools:
+  - update_cart_quantity
+  - cancel_order
+  - apply_mock_refund
+read_only_tools:
+  - get_order
+  - get_cart
